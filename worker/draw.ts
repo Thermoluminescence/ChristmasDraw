@@ -52,7 +52,7 @@ export async function draw(db: D1Database, event: EventRow, organizerHash?: stri
 }
 
 export async function scheduled(db: D1Database, cron: string) {
-  if (cron === '7 * * * *') {
+  if (cron === '*/5 * * * *') {
     await db.prepare(`DELETE FROM events WHERE id IN
       (SELECT id FROM events WHERE expires_at <= ${NOW} ORDER BY expires_at, id LIMIT 20)`).run();
     return;

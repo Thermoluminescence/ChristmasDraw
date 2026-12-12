@@ -130,7 +130,7 @@ function landing() {
     envelope('hero-art')),
   el('section', { class: 'how' }, heading(2, 'how'), el('div', { class: 'steps' },
     [['plan', 'planText'], ['inviteStep', 'inviteText'], ['openStep', 'openText']]
-      .map(([title, detail]) => card(heading(3, title), p(detail)))));
+      .map(([title, detail]) => card(heading(3, title), p(detail))))));
 }
 
 function field(title, control, hint) {
@@ -215,7 +215,6 @@ function challenge(config, name) {
 }
 function replacePage(content) {
   layout(el('div', { class: 'narrow' }, content));
-  main.focus();
 }
 function makeForm(fields, label, submit, verification) {
   const error = notice();
@@ -273,6 +272,7 @@ function showConfirmation(result, kind) {
     organizer ? card(linkBox('invite', fullLink(result.id, 'invite', result.invite), 'inviteHint', true),
       actions(anchor(t('joinSelf'), toEvent(result.id, 'invite', result.invite), 'button secondary'))) : null
   ]);
+  main.focus();
 }
 
 function confirmAction(label, message, vars) {
@@ -393,13 +393,12 @@ function accessCard(event, keep) {
 }
 function participantPage(event, keep) {
   const nameEditable = ['open', 'blocked'].includes(displayState(event));
-  const savedNotice = notice();
   replacePage([eventHeader(event), envelopeCard(event), membersCard(event),
     card(el('details', {}, el('summary', {}, t('editSlip')),
       makeForm(slipFields(event.self, nameEditable), 'save', async data => {
         await eventRequest('/slip', 'PATCH', slipBody(data));
         await render('updated');
-      }), savedNotice)),
+      }))),
     accessCard(event, keep)]);
 }
 function showModal(content, title) {
@@ -451,7 +450,7 @@ async function organizerPage(event, keep) {
       control.disabled = true;
       try {
         if (!await confirmAction(label, message)) return;
-        await eventRequest(suffix, method);
+        await eventRequest(suffix, method, suffix === '/redraw' ? { revision: event.revision } : undefined);
         if (method === 'DELETE') {
           forget(event.id, 'organizer');
           forget(event.id, 'participant');

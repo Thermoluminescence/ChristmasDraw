@@ -46,7 +46,7 @@ async function verifyHuman(env: Env, request: Request, body: Record<string, unkn
   if (typeof value !== 'string' || !value || value.length > 2048) throw new Problem(400, 'challengeFailed');
   const remoteip = request.headers.get('CF-Connecting-IP');
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST', redirect: 'error',
+    method: 'POST', redirect: 'manual',
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY!, response: value, ...(remoteip ? { remoteip } : {}) }),
     signal: AbortSignal.timeout(5000)
   });
@@ -74,7 +74,7 @@ async function authenticate(db: D1Database, request: Request, id: string): Promi
     'SELECT id, name, wishes, links FROM participants WHERE event_id = ? AND token_hash = ?'
   ).bind(id, digest).first<Member>() : null;
   if (role === 'participant' ? !member : digest !== (role === 'invite' ? event.invite_hash : event.organizer_hash)) {
-    throw new Problem(403, 'accessDenied');
+    throw new Problem(404, 'missingEvent');
   }
   if (event.expires_at <= Date.now()) throw new Problem(410, 'expired');
   return { role, digest, member: member ?? undefined, raw, event };
@@ -129,7 +129,7 @@ async function view(db: D1Database, request: Request, auth: Auth) {
       FROM participants p LEFT JOIN assignments a ON a.event_id = p.event_id AND a.giver_id = p.id
       WHERE p.event_id = ? ORDER BY p.created_at, p.id`).bind(event.id).all<{revealedAt: number | null}>();
     return json({ ...info, members, count: members.length, invite: await inviteFor(auth.raw),
-      canRedraw: event.status === 'drawn' && members.every(member => member.revealedAt === null) });
+      revision: event.revision, canRedraw: event.status === 'drawn' && members.every(member => member.revealedAt === null) });
   }
   const [names, assignment] = await db.batch([
     db.prepare(`SELECT p.name FROM participants p WHERE p.event_id = ?
@@ -279,7 +279,8 @@ async function api(request: Request, env: Env) {
   if (!member && action === 'slip' && method === 'PATCH') return editSlip(db, request, auth);
   if (!member && action === 'redraw' && method === 'POST') {
     requireRole(auth, 'organizer');
-    if (auth.event.status !== 'drawn') throw conflict('redrawUnavailable');
+    const input = await readBody(request);
+    if (auth.event.status !== 'drawn' || input.revision !== auth.event.revision) throw conflict('redrawUnavailable');
     await draw(db, auth.event, auth.digest);
     return json({ ok: true });
   }
