@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 440">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9b677" opacity=".27"/></pattern>
+    <linearGradient id="forest" x2="1" y2="1"><stop stop-color="#285342"/><stop offset="1" stop-color="#1b3c30"/></linearGradient>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff5dc"/><stop offset="1" stop-color="#e7cb9e"/></linearGradient>
+  </defs>
+  <rect width="580" height="440" rx="29" fill="url(#forest)"/>
+  <rect width="580" height="440" rx="29" fill="url(#dots)"/>
+  <g fill="none" stroke="#d7b070" opacity=".49">
+    <rect x="19" y="19" width="542" height="402" rx="17"/>
+    <path d="M53 88v-35h35m404 0h35v35M53 352v35h35m404 0h35v-35"/>
+    <circle cx="290" cy="220" r="158" stroke-dasharray="2 7"/>
+    <circle cx="290" cy="220" r="174" opacity=".55"/>
+  </g>
+  <ellipse cx="288" cy="325" rx="159" ry="17" fill="#122d23" opacity=".48"/>
+  <g transform="rotate(-10 289 223)">
+    <rect x="158" y="151" width="268" height="163" rx="10" fill="#112d20" opacity=".55" transform="translate(0 10)"/>
+    <rect x="158" y="151" width="268" height="163" rx="10" fill="url(#paper)"/>
+    <path d="m161 310 96-85m165 85-97-85" fill="none" stroke="#ad8050" stroke-opacity=".46" stroke-width="2"/>
+    <path d="m160 156 117 88c9 7 19 7 28 0l118-88" fill="#f3e2be" stroke="#b48b58" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="292" cy="243" r="26" fill="#6e312d"/>
+    <circle cx="292" cy="241" r="22" fill="#904842" stroke="#d69b80"/>
+    <path d="M292 227v27m-12-20 24 13m0-13-24 13m12-20-4 4m4-4 4 4m-4 23-4-4m4 4 4-4" stroke="#f3c9a0" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </g>
+  <g fill="none" stroke="#d6b77c" stroke-width="2" stroke-linecap="round">
+    <path d="M97 185v24m-12-12h24m345 51v24m-12-12h24m-40-145v15m-7-7h14m-270-14v15m-7-7h14m-68 191v15m-7-7h14m207 51v15m-7-7h14"/>
+    <path d="M139 344c-26-9-44-11-63-8m36 1c-12-1-19-9-22-17m31 19c-9 12-18 14-29 12m34-11c-2-13-10-19-15-23m31 28c-6 10-13 13-21 13m311-227c16-16 32-24 56-23m-37 10c4-12 9-17 18-21m-9 16c10 6 18 7 27 3m-44 10c-1-9 3-17 9-23"/>
+  </g>
+</svg>

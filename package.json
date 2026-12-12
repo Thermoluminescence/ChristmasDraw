@@ -1,0 +1,23 @@
+{
+  "name": "christmasdraw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser.e2e.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "miniflare": "^5.20261208.1",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}
